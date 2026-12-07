@@ -2,9 +2,9 @@
 
 The production workflow checks out `main` from the private `zxdong262/sunwake-ridge` repository, restores its checksum-pinned inputs, and runs its Android build and signing script. The runner sends the signed AAB directly to Google Play. Anyone who installs the game can inspect the web assets bundled for offline play.
 
-## Organization secrets
+## Repository secrets
 
-In the **zxd-games** organization, open **Settings → Secrets and variables → Actions**. For each secret choose **Selected repositories** and grant access to **fly-not-high**.
+In the **zxd-games/fly-not-high** repository, open **Settings → Secrets and variables → Actions** and add the following repository secrets.
 
 | Secret | Value |
 | --- | --- |
@@ -17,7 +17,7 @@ In the **zxd-games** organization, open **Settings → Secrets and variables →
 
 ## First upload
 
-Create **Fly Not High** in Play Console for package `io.github.zxdong262.flynothigh`. Enroll in Play App Signing and use this game's upload key. From a clone of the private source, follow `scripts/android/README.md` to build a signed AAB with `scripts/android/build-play.sh 3` (or a higher unused code). Upload that bundle in the console and complete the required listing, policy and production-access steps for your account.
+Open the **Fly Not High** listing for package `org.electerm.flynothigh` in Play Console and use this game's upload key. From a clone of the private source, follow `scripts/android/README.md` to build a signed AAB with `scripts/android/build-play.sh 3` (or a higher unused code). Upload that bundle in the console and complete the required listing, policy and production-access steps for your account.
 
 ## Subsequent releases
 

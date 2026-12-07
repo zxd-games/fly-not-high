@@ -65,7 +65,7 @@ jobs:
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: io.github.zxdong262.flynothigh
+          packageName: org.electerm.flynothigh
           releaseFiles: game/scripts/android/build/play/fly-not-high-${{ inputs.version_code }}.aab
           tracks: production
           status: completed
