@@ -79,5 +79,4 @@ jobs:
           releaseFiles: game/scripts/android/build/play/fly-not-high-${{ inputs.version_code }}.aab
           tracks: production
           status: ${{ inputs.first_release && 'draft' || 'completed' }}
-          changesNotSentForReview: ${{ inputs.first_release }}
           whatsNewDirectory: ${{ runner.temp }}/fly-not-high-release-notes
