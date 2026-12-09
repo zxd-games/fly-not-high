@@ -6,6 +6,10 @@ on:
         description: 'New Play version code (greater than every previous upload)'
         type: string
         required: true
+      first_release:
+        description: 'Upload the first production release as a draft for Play Console review'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -58,8 +62,14 @@ jobs:
           trap 'rm -f "$ANDROID_UPLOAD_KEYSTORE"' EXIT
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$ANDROID_UPLOAD_KEYSTORE"
           unset KEYSTORE_BASE64
-          scripts/android/build-play.sh "$VERSION_CODE"
+          scripts/android/build-play.sh "$VERSION_CODE" -PgameDataProvider=google-play
           printf 'Source commit: %s\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Prepare release notes
+        run: |
+          notes_dir="$RUNNER_TEMP/fly-not-high-release-notes"
+          mkdir -p "$notes_dir"
+          printf '%s' 'check https://fly-not-high.electerm.org for detail' > "$notes_dir/whatsnew-en-US"
 
       - name: Submit to Google Play production
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1
@@ -68,4 +78,6 @@ jobs:
           packageName: org.electerm.flynothigh
           releaseFiles: game/scripts/android/build/play/fly-not-high-${{ inputs.version_code }}.aab
           tracks: production
-          status: completed
+          status: ${{ inputs.first_release && 'draft' || 'completed' }}
+          changesNotSentForReview: ${{ inputs.first_release }}
+          whatsNewDirectory: ${{ runner.temp }}/fly-not-high-release-notes
