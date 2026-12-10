@@ -4,7 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       upload:
-        description: 'Upload a signed build to App Store Connect after simulator tests'
+        description: 'Sign and upload a build to App Store Connect'
+        type: boolean
+        default: false
+      test_before_upload:
+        description: 'Also run the iPhone and iPad UI tests when uploading'
         type: boolean
         default: false
       version:
@@ -22,7 +26,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: fly-not-high-app-store
+  group: fly-not-high-ios-${{ inputs.upload && 'upload' || 'test' }}
   cancel-in-progress: false
 
 jobs:
@@ -40,12 +44,11 @@ jobs:
           persist-credentials: false
           path: game
 
-      - name: Select Xcode and check the runner
+      - name: Select Xcode
         run: |
           export DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer
           echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
           xcodebuild -version
-          xcrun simctl list devices available
 
       - name: Restore pinned game assets
         working-directory: game
@@ -54,11 +57,13 @@ jobs:
         run: node scripts/restore-assets.mjs
 
       - name: Test on the iPhone simulator
+        if: ${{ !inputs.upload || inputs.test_before_upload }}
         working-directory: game
         timeout-minutes: 12
         run: scripts/ios/test.sh 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=latest'
 
       - name: Test on the iPad simulator
+        if: ${{ !inputs.upload || inputs.test_before_upload }}
         working-directory: game
         timeout-minutes: 12
         run: scripts/ios/test.sh 'platform=iOS Simulator,name=iPad Pro 13-inch (M5),OS=latest'

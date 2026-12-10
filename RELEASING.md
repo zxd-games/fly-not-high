@@ -29,6 +29,6 @@ On the **Actions** tab, select **Publish Fly Not High to Google Play → Run wor
 
 # iPhone and iPad releases · iOS 发布
 
-Run **Actions → Fly Not High iOS** on `main`. The workflow tests iPhone and iPad simulators against the private game repository's `main`. Select **upload** to sign and upload the build to App Store Connect after tests pass. Review and release take place in App Store Connect.
+Run **Actions → Fly Not High iOS** on `main`. The default run tests iPhone and iPad simulators against the private game repository's `main`. After testing the source you want to release, select **upload** to sign and upload it to App Store Connect. Select **test_before_upload** to run both simulator suites in the same job before signing. Review and release take place in App Store Connect.
 
 See the [iOS release guide in the private source repository](https://github.com/zxdong262/sunwake-ridge/blob/main/scripts/ios/README.md) for local tests, Game Center, the App Store Connect record, signing credentials, and the submission checklist. The Apple upload key and Distribution signing identity are organization Actions secrets restricted to selected repositories. `IOS_PROFILE_BASE64` and the existing `SUNWAKE_SOURCE_TOKEN` are repository secrets.
