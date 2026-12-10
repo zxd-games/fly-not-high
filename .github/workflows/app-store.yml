@@ -53,17 +53,19 @@ jobs:
           GH_TOKEN: ${{ secrets.SUNWAKE_SOURCE_TOKEN }}
         run: node scripts/restore-assets.mjs
 
-      - name: Test on iPhone and iPad simulators
+      - name: Test on the iPhone simulator
+        working-directory: game
+        timeout-minutes: 12
+        run: scripts/ios/test.sh 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=latest'
+
+      - name: Test on the iPad simulator
+        working-directory: game
+        timeout-minutes: 12
+        run: scripts/ios/test.sh 'platform=iOS Simulator,name=iPad Pro 13-inch (M5),OS=latest'
+
+      - name: Record the source commit
         working-directory: game
         run: |
-          for device in 'iPhone 17 Pro Max' 'iPad Pro 13-inch (M5)'; do
-            echo "Testing $device"
-            scripts/ios/test.sh "platform=iOS Simulator,name=$device,OS=latest" > "$RUNNER_TEMP/ios-test.log" 2>&1 || {
-              tail -100 "$RUNNER_TEMP/ios-test.log"
-              exit 1
-            }
-            tail -20 "$RUNNER_TEMP/ios-test.log"
-          done
           printf 'Source commit: %s\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Sign and export the iOS archive
