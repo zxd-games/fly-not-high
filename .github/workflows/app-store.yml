@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 35
     steps:
       - name: Check out the private game
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: zxdong262/sunwake-ridge
           ref: main
@@ -118,7 +118,7 @@ jobs:
           unset IOS_CERTIFICATE_PASSWORD
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" >/dev/null
           security list-keychains -d user -s "$keychain" "${original_keychains[@]}"
-          security find-identity -v -p codesigning "$keychain" | rg -q 'Apple Distribution:'
+          security find-identity -v -p codesigning "$keychain" | grep -F 'Apple Distribution:' >/dev/null
           security cms -D -i "$signing_dir/app.mobileprovision" -o "$signing_dir/profile.plist"
           uuid="$(/usr/libexec/PlistBuddy -c 'Print UUID' "$signing_dir/profile.plist")"
           [[ "$uuid" =~ ^[0-9A-Fa-f-]{36}$ ]]
