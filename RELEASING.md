@@ -26,3 +26,9 @@ On the **Actions** tab, select **Publish Fly Not High to Google Play → Run wor
 首次发布时，在 Play 管理中心创建应用、设置 Play 应用签名，手动上传使用正式上传密钥签名的 AAB，并完成上架资料及账号所需的正式版权限申请。后续在本仓库的 Actions 页面手动运行发布工作流，输入递增的版本号即可提交到正式版轨道。
 
 [Google Play Developer API setup](https://developers.google.com/android-publisher/getting_started) · [Upload action and first-upload requirement](https://github.com/r0adkll/upload-google-play)
+
+# iPhone and iPad releases · iOS 发布
+
+Run **Actions → Fly Not High iOS** on `main`. The workflow tests iPhone and iPad simulators against the private game repository's `main`. Select **upload** to sign and upload the build to App Store Connect after tests pass. Review and release take place in App Store Connect.
+
+See the [iOS release guide in the private source repository](https://github.com/zxdong262/sunwake-ridge/blob/main/scripts/ios/README.md) for local tests, Game Center, the App Store Connect record, signing credentials, and the submission checklist. The Apple upload key and Distribution signing identity are organization Actions secrets restricted to selected repositories. `IOS_PROFILE_BASE64` and the existing `SUNWAKE_SOURCE_TOKEN` are repository secrets.
