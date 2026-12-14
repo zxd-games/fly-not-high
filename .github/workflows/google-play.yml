@@ -42,11 +42,21 @@ jobs:
       - name: Install Android SDK packages
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"'
 
+      - name: Set up Android texture processing
+        run: |
+          python3 -m venv "$RUNNER_TEMP/flight-images"
+          "$RUNNER_TEMP/flight-images/bin/python" -m pip install --only-binary=:all: Pillow==11.3.0
+          echo "$RUNNER_TEMP/flight-images/bin" >> "$GITHUB_PATH"
+
       - name: Restore pinned game assets
         working-directory: game
         env:
           GH_TOKEN: ${{ secrets.SUNWAKE_SOURCE_TOKEN }}
         run: node scripts/restore-assets.mjs
+
+      - name: Test graphics settings and packed textures
+        working-directory: game
+        run: node --test scripts/render-quality.test.mjs scripts/ios/pack-assets.test.mjs
 
       - name: Build and sign the Android App Bundle
         working-directory: game
@@ -69,7 +79,7 @@ jobs:
         run: |
           notes_dir="$RUNNER_TEMP/fly-not-high-release-notes"
           mkdir -p "$notes_dir"
-          printf '%s' 'check https://fly-not-high.electerm.org for detail' > "$notes_dir/whatsnew-en-US"
+          printf '%s' 'Flight graphics now adapt to lower-memory devices and Battery Saver. Holding the flight controls no longer opens the text selection menu.' > "$notes_dir/whatsnew-en-US"
 
       - name: Submit to Google Play production
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1
