@@ -12,4 +12,4 @@ Ride a flying sword or broom along a mountain ridge. Explore four landscapes in 
 
 ![A timed flight on the coast in the Android game · 安卓版海岸计时飞行实景](media/flight.jpg)
 
-[Official site · 官网](https://fly-not-high.electerm.org/) · [Android release setup · 安卓发布说明](RELEASING.md)
+[Get it on Google Play · 下载安卓版](https://play.google.com/store/apps/details?id=org.electerm.flynothigh) · [Official site · 官网](https://fly-not-high.electerm.org/) · [Android release setup · 安卓发布说明](RELEASING.md)
